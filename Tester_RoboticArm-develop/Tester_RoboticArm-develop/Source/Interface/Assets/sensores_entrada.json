@@ -1,0 +1,39 @@
+{
+    "acelGiro": {
+        "groupName": "Acelerômetro e Giroscópio",
+        "name": "Acelerômetro e Giroscópio",
+        "erros": {
+            "channel1": {
+                "titles": [
+                    "C11",
+                    "C21"
+                ],
+                "descriptions": [
+                      "Trocar",
+                      "Ressoldar"
+                ]
+            },
+            "channel2": {
+                "titles": [
+                    "C12",
+                    "C22"
+                ],
+                "descriptions": [
+                      "Trocar",
+                      "Ressoldar"
+                ]
+            },
+            "channel3": {
+                "titles": [
+                    "C13",
+                    "C23"
+                ],
+                "descriptions": [
+                      "Trocar",
+                      "Ressoldar"
+                ]
+            }
+        }
+    }
+}
+    

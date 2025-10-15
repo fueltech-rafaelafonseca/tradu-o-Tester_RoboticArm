@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+
+<tester>
+	<test>
+		<inputs>
+			<sensorInput>
+				<acceleGyroSensor>
+					<acceleGyro>
+						<groupName>Acelerômetro e Giroscópio</groupName>
+						<name>Acelerômetro e Giroscópio</name>
+                                                <!--channel3-->
+                                                <xaxismax>2.60</xaxismax>
+                                                <!--leitura de ~ 2.50-->
+                                                <xaxismin>2.30</xaxismin>
+
+                                                <!--channel2-->
+                                                <yaxismax>2.60</yaxismax>
+                                                <!--leitura de ~ 2.45-->
+                                                <yaxismin>2.35</yaxismin>
+
+                                                <!--channel1-->
+                                                <zaxismax>2.35</zaxismax>
+                                                <!--leitura de ~ 2.25-->
+                                                <zaxismin>2.15</zaxismin>
+					</acceleGyro>
+				</acceleGyroSensor>
+			</sensorInput>			
+		</inputs>
+	</test>
+</tester>

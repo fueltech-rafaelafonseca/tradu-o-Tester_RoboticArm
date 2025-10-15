@@ -1,0 +1,397 @@
+import QtQuick 2.0
+import QtQuick.Controls 2.0
+import QtQuick.Layouts 1.3
+import QtQuick.Shapes 1.15
+
+Item
+{
+    signal configBackClicked
+    visible: true
+    width: 1024
+    height: 600
+    id: telaconfig
+
+    Rectangle   {
+        id: topbar_hmscr
+        x: 8;
+        y: 8
+        width: 1008
+        height: 58
+        opacity: 1
+        color: "#404040"
+        radius: 5
+        border.width: 2
+        border.color: "#2b2b2b"
+
+
+
+
+
+//-------------------------------------------------------------------------------------   Conferência de testes
+        Shape {
+            id:shapeB
+            opacity: 1
+            ShapePath {
+                strokeWidth: 0.01
+                strokeColor: "transparent"
+                fillColor: "#2b2b2b"
+                capStyle: ShapePath.RoundCap
+                PathLine { x: 723; y: 1 }
+                PathLine { x: 658; y: 57 }
+                PathLine { x: 723; y: 57 }
+                PathLine { x: 723; y: 1 }
+            }
+
+        }
+        Rectangle {
+            id: confback
+            opacity: 1
+            width:285
+            color: "#2b2b2b"
+            radius: 5
+            anchors{
+                right: topbar_hmscr.right
+                verticalCenter: topbar_hmscr.verticalCenter
+                bottom: topbar_hmscr.bottom
+            }
+            Rectangle {
+                id: rectPreparado;
+                color: "green";
+                border.width: 2 ;
+                border.color: "#2b2b2b";
+                width: 20;
+                height: 20;
+                radius: width/2
+                anchors{
+                    verticalCenter: confback.verticalCenter
+                    verticalCenterOffset: 10
+                    right: rectTestando.left
+                    rightMargin: 68
+                }
+            }
+            Rectangle {
+                id: rectTestando;
+                color: "white";
+                border.width: 2 ;
+                border.color: "#2b2b2b";
+                width: 20;
+                height: 20;
+                radius: width/2
+                anchors{
+                    verticalCenter: confback.verticalCenter
+                    verticalCenterOffset: 10
+                    horizontalCenter: confback.horizontalCenter
+                }
+            }
+            Rectangle {
+                id: rectFalha;
+                color: "white";
+                border.width: 2 ;
+                border.color: "#2b2b2b";
+                width: 20;
+                height: 20;
+                radius: width/2
+                anchors{
+                    verticalCenter: confback.verticalCenter
+                    verticalCenterOffset: 10
+                    left: rectTestando.right
+                    leftMargin: 68
+                }
+            }
+            Text {
+                id: preparado;
+                text: qsTr("Preparado");
+                font.pixelSize: 16
+                horizontalAlignment: Text.AlignHCenter;
+                verticalAlignment: Text.AlignVCenter;
+                color: "white"
+                anchors{
+                    verticalCenter: confback.verticalCenter
+                    verticalCenterOffset: -10
+                    horizontalCenter: rectPreparado.horizontalCenter
+                }
+            }
+
+
+            Text {
+                id: testando;
+                text: qsTr("Testando");
+                font.pixelSize: 16
+                horizontalAlignment: Text.AlignHCenter;
+                verticalAlignment: Text.AlignVCenter;
+                color: "white"
+                anchors{
+                    verticalCenter: confback.verticalCenter
+                    verticalCenterOffset: -10
+                    horizontalCenter: rectTestando.horizontalCenter
+                }
+            }
+
+            Text {
+                id: emfalha;
+                text: qsTr("Em falha");
+                font.pixelSize: 16
+                horizontalAlignment: Text.AlignHCenter;
+                verticalAlignment: Text.AlignVCenter;
+                color: "white"
+                anchors{
+                    verticalCenter: confback.verticalCenter
+                    verticalCenterOffset: -10
+                    horizontalCenter: rectFalha.horizontalCenter
+                }
+            }
+
+        }
+
+//-------------------------------------------------------------------------------------   "FT 700 Tester"
+        Text {
+            x: 0
+            y: -2
+            width: 1006
+            height: 48
+            text: qsTr("FT 700 Tester")
+            font.letterSpacing: 0.5
+            font.pixelSize: 45
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            font.styleName: "Normal"
+            font.wordSpacing: 1
+            font.family: "Roboto Black"
+            font.italic: true
+            color: "#ffffff"
+            anchors{
+                horizontalCenter: topbar_hmscr.horizontalCenter
+                verticalCenter: topbar_hmscr.verticalCenter
+            }
+        }
+
+//------------------------------------------------------------------------------------- Botão Configurações
+        Shape {
+            id:shapeA
+            opacity: 1
+            ShapePath {
+                strokeWidth: 0.01
+                strokeColor: "transparent"
+                fillColor: "#2b2b2b"
+                capStyle: ShapePath.RoundCap
+                PathLine { x: 284; y: 1 }
+                PathLine { x: 350; y: 57 }
+                PathLine { x: 284; y: 57 }
+                PathLine { x: 284; y: 1 }
+            }
+        }
+
+        Rectangle {
+            id: rec_config
+            width:285
+            color: "#2b2b2b"
+            radius: 5
+            anchors{
+                left: topbar_hmscr.left
+                verticalCenter: topbar_hmscr.verticalCenter
+                top: topbar_hmscr.top
+            }
+            Text {
+                id: txt_config
+                color: "#ffffff"
+                text: qsTr("Voltar")
+                font.letterSpacing: 0.6
+                horizontalAlignment: Text.AlignLeft
+                verticalAlignment: Text.AlignVCenter
+                font.family: "Roboto Medium"
+                font.pointSize: 20
+                anchors{
+                    top: parent.top
+                    bottom: parent.bottom
+                    left: parent.left
+                    leftMargin: 82
+                    right: parent.right
+                    rightMargin: -40
+                }
+
+                Button
+                {
+                    id:iconconfig
+                    display: AbstractButton.IconOnly
+                    icon.source: "qrc:/Icones/back.svg"
+                    icon.color: "white"
+                    icon.height: 30
+                    icon.width: 30
+                    anchors{
+                        verticalCenter: parent.verticalCenter
+                        right: parent.left
+                        rightMargin: 11
+                    }
+                    background: Rectangle{
+                        color: "transparent"
+                    }
+                }
+            }
+            Button {
+                id: btn_config
+                opacity: 0
+                anchors{
+                    left: rec_config.left
+                    bottom: rec_config .bottom
+                    top: rec_config.top
+                    right: rec_config.right
+                    rightMargin: -20
+                }
+                onClicked: {
+                    telaconfig.configBackClicked()
+                }
+                onPressed: {
+                    txt_config.color = "#CE1A23"
+                    iconconfig.icon.color = "#CE1A23"
+                }
+                onReleased: {
+                    txt_config.color = "white"
+                    iconconfig.icon.color = "white"
+                }
+
+            }
+        }
+    }
+//  DASH PRINCIPAL
+//-------------------------------------------------------------------------------------
+
+    Rectangle   {
+        id: dash_configscr
+        x: 8
+        y: 74
+        width: 1008
+        height: 518
+        color: "#404040";
+        radius: 5
+        border.width: 2
+        border.color: "#2b2b2b"
+
+//-------------------------------------------------------------------------------------   Chanfros
+
+        Shape {
+            id:shapechanfroL
+            opacity: 1
+            ShapePath {
+                strokeWidth: 0.01
+                strokeColor: "transparent"
+                fillColor: "#2b2b2b"
+                capStyle: ShapePath.RoundCap
+                PathLine { x: 0; y: 50 }
+                PathLine { x: 34; y: 115 }
+                PathLine { x: 34; y: 325 }
+                PathLine { x: 0; y: 390 }
+                PathLine { x: 0; y: 50 }
+
+            }
+        }
+        Shape {
+            id:shapechanfroR
+            opacity: 1
+            ShapePath {
+                strokeWidth: 0.01
+                strokeColor: "transparent"
+                fillColor: "#2b2b2b"
+                capStyle: ShapePath.RoundCap
+                PathLine { x: 1008; y: 50 }
+                PathLine { x: 974; y: 115 }
+                PathLine { x: 974; y: 325 }
+                PathLine { x: 1008; y: 390 }
+                PathLine { x: 1008; y: 50 }
+
+            }
+        }
+        Shape {
+            id:shapechanfroB
+            opacity: 1
+            ShapePath {
+                strokeWidth: 0.01
+                strokeColor: "transparent"
+                fillColor: "#2b2b2b"
+                capStyle: ShapePath.RoundCap
+                PathLine { x: 324; y: 518 }
+                PathLine { x: 389; y: 484 }
+                PathLine { x: 599; y: 484 }
+                PathLine { x: 664; y: 518 }
+                PathLine { x: 324; y: 518 }
+
+            }
+        }
+
+//-------------------------------------------------------------------------------------
+
+        Rectangle{
+
+            id: gridspace
+            color: "#404040"
+            radius: 16
+            anchors{
+                right: dash_configscr.right
+                rightMargin: 54
+                left: dash_configscr.left
+                leftMargin: 54
+                bottom: dash_configscr.bottom
+                bottomMargin: 54
+                top: dash_configscr.top
+                topMargin: 108
+            }
+
+
+            GridLayout {
+                anchors.fill: gridspace
+                columns: 3
+
+
+                Rectangle {
+
+                    color: "#2b2b2b"
+                    radius: 16
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
+//                    Layout.rowSpan: 2
+//                    Layout.columnSpan: 2
+                }
+                Rectangle {
+                    color: "#2b2b2b"
+                    radius: 16
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
+                    Layout.rowSpan: 2
+//                    Layout.columnSpan: 2
+                }
+                Rectangle {
+                    color: "#2b2b2b"
+                    radius: 16
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
+//                    Layout.rowSpan: 2
+//                    Layout.columnSpan: 2
+                }
+                Rectangle {
+                    color: "#2b2b2b"
+                    radius: 16
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
+//                    Layout.rowSpan: 2
+//                    Layout.columnSpan: 2
+                }
+                Rectangle {
+                    color: "#2b2b2b"
+                    radius: 16
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
+//                    Layout.rowSpan: 2
+//                    Layout.columnSpan: 2
+                }
+//                Rectangle {
+//                    color: "#2b2b2b"
+//                    radius: 16
+//                    Layout.fillHeight: true
+//                    Layout.fillWidth: true
+//                    Layout.rowSpan: 2
+//                    Layout.columnSpan: 2
+//                }
+
+            }
+        }
+    }
+}
