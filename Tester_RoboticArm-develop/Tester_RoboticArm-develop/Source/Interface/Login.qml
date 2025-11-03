@@ -328,7 +328,7 @@ Item
                     font.styleName: "Normal"
                     font.family: "Roboto medium"
                     color: mainVM.colorConfigVM.color4
-                    text: "Escaneie o QRcode do seu crachá para fazer Login"
+                    text: qsTr("Escaneie o QRcode do seu crachá para fazer Login")
                     wrapMode: Text.Wrap
                     anchors{
                         fill: parent

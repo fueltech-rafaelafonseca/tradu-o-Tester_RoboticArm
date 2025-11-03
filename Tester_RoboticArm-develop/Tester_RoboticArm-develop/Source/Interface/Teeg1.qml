@@ -89,7 +89,7 @@ Item
                 id: textItem
                 opacity: 1
                 property int i : 0
-                text:"Bom dia!"
+                text: qsTr("Bom dia!")
 
 
                 font.pixelSize: 60

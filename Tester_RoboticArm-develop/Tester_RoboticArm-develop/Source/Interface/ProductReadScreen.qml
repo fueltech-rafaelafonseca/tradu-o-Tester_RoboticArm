@@ -295,7 +295,7 @@ Item
                     font.styleName: "Normal"
                     font.family: "Roboto medium"
                     color: mainVM.colorConfigVM.color4
-                    text: "Escaneie o QRcode da PCB ou Produto"
+                    text: qsTr("Escaneie o QRcode da PCB ou Produto")
                     wrapMode: Text.Wrap
                     anchors{
                         fill: parent
