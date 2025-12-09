@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>FTApp_pt_BR.qm</file>
+        <file>FTApp_en.qm</file>
+        <file>FTApp_es.qm</file>
+    </qresource>
+</RCC>

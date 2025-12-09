@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="/Translations">
+    <file>FTTraduz_pt.qm</file>
+    <file>FTTraduz_en.qm</file>
+    <file>FTTraduz_es.qm</file>
+  </qresource>
+</RCC>
